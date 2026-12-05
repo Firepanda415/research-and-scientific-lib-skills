@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain Method Differences"
+  short_description: "Show which step changes and what follows"
+  default_prompt: "Use $explain-method-differences to compare these workflows and explain the mathematical difference."

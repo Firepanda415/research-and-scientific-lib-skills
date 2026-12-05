@@ -4,7 +4,7 @@
 
 这是我日常科研和科学软件开发中使用的 Codex、Claude Code 与 Antigravity skills 集合，覆盖研究选题、论文阅读与写作、绘图、科学计算和代码审查，也包含按个人习惯修改的 Ponytail。我会根据实际使用持续更新，欢迎按自己的研究需要使用和调整。
 
-**在 Codex、Claude Code 和 Antigravity 中，插件都提供全部 30 个 skills（包括按个人习惯修改的 Ponytail 编码模式）以及写作与科学代码路由规则。**
+**在 Codex、Claude Code 和 Antigravity 中，插件都提供全部 31 个 skills（包括按个人习惯修改的 Ponytail 编码模式）以及写作与科学代码路由规则。**
 
 ## 让 agent 在改变任务前征得同意
 
@@ -19,7 +19,7 @@
 
 ## 上下文成本
 
-安装插件后，每个会话在使用任何 skill 之前就占用约 6k tokens。其中约 4k 是 30 个 skills 的名称和描述，各宿主都会把它们留在上下文中用于选择 skill，见 [Claude Code](https://code.claude.com/docs/en/skills) 和 [Codex](https://learn.chatgpt.com/docs/build-skills) 的 skill 文档。约 2k 是写作与科学代码的路由说明。在 Codex 和 Claude Code 中由启动 hook 提供，每个 subagent 也会收到一份，在 Antigravity 中由插件的 `rules/AGENTS.md` 提供。skill 的完整说明只在使用时加载，之后一直留在对话中。[技能一览](#技能一览)表格中 skill 名称后的数字是该 skill 每次使用时默认加载的 tokens，包括它的 `SKILL.md` 和默认读取的 reference 文件。只在部分任务中用到的 reference 文件会在此基础上增加。这些数字是 2026 年 10 月在 Claude Opus 5.5 上实测的 token 数，这些文件约每 3.2 个英文字符一个 token，少于 Anthropic 在[术语表](https://platform.claude.com/docs/en/about-claude/glossary)中给 Claude 4.7 之前模型的 3.5 个。此后修改过的文件，其数字按字符数变化从实测值换算。Claude Code 读取文件时给每行加行号，每行约多 2 个 token。根据 2026 年 10 月 Codex 使用记录的测量，写作 skill 的文件在 Codex 中约少用三分之一的 tokens。
+安装插件后，每个会话在使用任何 skill 之前就占用约 6k tokens。其中约 4k 是 31 个 skills 的名称和描述，各宿主都会把它们留在上下文中用于选择 skill，见 [Claude Code](https://code.claude.com/docs/en/skills) 和 [Codex](https://learn.chatgpt.com/docs/build-skills) 的 skill 文档。约 2k 是写作与科学代码的路由说明。在 Codex 和 Claude Code 中由启动 hook 提供，每个 subagent 也会收到一份，在 Antigravity 中由插件的 `rules/AGENTS.md` 提供。skill 的完整说明只在使用时加载，之后一直留在对话中。[技能一览](#技能一览)表格中 skill 名称后的数字是该 skill 每次使用时默认加载的 tokens，包括它的 `SKILL.md` 和默认读取的 reference 文件。只在部分任务中用到的 reference 文件会在此基础上增加。这些数字是 2026 年 10 月在 Claude Opus 5.5 上实测的 token 数，这些文件约每 3.2 个英文字符一个 token，少于 Anthropic 在[术语表](https://platform.claude.com/docs/en/about-claude/glossary)中给 Claude 4.7 之前模型的 3.5 个。此后修改过的文件，其数字按字符数变化从实测值换算。Claude Code 读取文件时给每行加行号，每行约多 2 个 token。根据 2026 年 10 月 Codex 使用记录的测量，写作 skill 的文件在 Codex 中约少用三分之一的 tokens。
 
 有几个 skill 的成本明显高于其他 skill：
 
@@ -71,7 +71,7 @@ codex plugin add research-skills@research-skills
 python3 scripts/install-claude.py
 ```
 
-脚本在 `~/.local/share/research-skills/claude-marketplace/` 创建 local marketplace，并通过 Claude CLI 将 `research-skills@research-skills` 安装到 user scope。安装内容包括全部 30 个 skills、配套文件和写作 hook。如果 `PATH` 中的 `claude` 不存在、无法运行，或不是你正在使用的 Claude Code，可用 `--claude-bin /path/to/claude` 指定当前 executable（macOS 上脚本也会自动查找 Claude 桌面端内置的 CLI）。脚本会打印实际使用的 executable。Local marketplace 的加载方式见 [Claude Code marketplace guide](https://code.claude.com/docs/en/plugin-marketplaces)。
+脚本在 `~/.local/share/research-skills/claude-marketplace/` 创建 local marketplace，并通过 Claude CLI 将 `research-skills@research-skills` 安装到 user scope。安装内容包括全部 31 个 skills、配套文件和写作 hook。如果 `PATH` 中的 `claude` 不存在、无法运行，或不是你正在使用的 Claude Code，可用 `--claude-bin /path/to/claude` 指定当前 executable（macOS 上脚本也会自动查找 Claude 桌面端内置的 CLI）。脚本会打印实际使用的 executable。Local marketplace 的加载方式见 [Claude Code marketplace guide](https://code.claude.com/docs/en/plugin-marketplaces)。
 
 修改源文件后，重新运行该脚本并新建 Claude Code session。已在运行的 session 和 workflow 会继续使用旧副本，直到结束。在新 session 中可按名称调用 skill，例如 `/research-skills:scientific-library-review`。如果 Claude Code 中也装有独立的 Ponytail 插件，请卸载它，以免它的钩子和重复的 skills 与本插件同时运行。
 
@@ -85,7 +85,7 @@ python3 scripts/install-claude.py
 python3 scripts/install-antigravity.py
 ```
 
-脚本会在 `~/.gemini/config/plugins/research-skills/` 生成原生 Antigravity 插件包，包含 `plugin.json`、全部 30 个 skills，以及根据写作与科学代码路由脚本自动填入绝对路径的常驻规则 `rules/AGENTS.md`。安装后从下一轮对话起自动生效，无需重启应用，也可以随时在 Customizations 面板一键启停整个插件包。
+脚本会在 `~/.gemini/config/plugins/research-skills/` 生成原生 Antigravity 插件包，包含 `plugin.json`、全部 31 个 skills，以及根据写作与科学代码路由脚本自动填入绝对路径的常驻规则 `rules/AGENTS.md`。安装后从下一轮对话起自动生效，无需重启应用，也可以随时在 Customizations 面板一键启停整个插件包。
 
 ## 技能一览
 
@@ -116,6 +116,7 @@ skill 名称后的数字是该 skill 每次使用时默认加载的 tokens，见
 | [maintain-project-memory](plugins/research-skills/skills/maintain-project-memory/SKILL.md) (~4k) | 整理 project memory，保留 decision rationale、可复用经验与 evidence 范围，支持后续 session 接续工作。 | [6](#credit-6), [7](#credit-7), [12](#credit-12), [15](#credit-15), [22](#credit-22) |
 | [quantum-research-radar](plugins/research-skills/skills/quantum-research-radar/SKILL.md) (~4k) | 生成中文量子研究简报和针对某一主题的近期工作扫描，关注量子计算与人工智能等相关方向。 | — |
 | [physics-from-math-explainer](plugins/research-skills/skills/physics-from-math-explainer/SKILL.md) (~2k) | 从数学出发解释物理，补充物理直觉，讲清符号和约定。 | — |
+| [explain-method-differences](plugins/research-skills/skills/explain-method-differences/SKILL.md) (<1k) | 对照两种方法在同一步骤中的不同操作，区分实验观察到的结果与数学上能保证的结论。 | — |
 | [tech-paper-template](plugins/research-skills/skills/tech-paper-template/SKILL.md) (~1k) | 组织技术论文的论点、引言和章节结构。 | [1](#credit-1) |
 | [benchmark-paper-template](plugins/research-skills/skills/benchmark-paper-template/SKILL.md) (~1k) | 规划或评估自己的基准测试论文，包括评估缺口、构建、测量设计和结论，不限领域。 | [1](#credit-1) |
 | [research-writing-style](plugins/research-skills/skills/research-writing-style/SKILL.md) (~21k) | 起草、编辑和对抗性审阅有其他人阅读的文档（包括科学软件库的指南和 API reference），交付前强制 review，局部润色走较短的路线（~7k），也支持只审不改。 | [3](#credit-3), [8](#credit-8), [9](#credit-9), [10](#credit-10), [12](#credit-12), [15](#credit-15), [17](#credit-17), [19](#credit-19), [22](#credit-22) |

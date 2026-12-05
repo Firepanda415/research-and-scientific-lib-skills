@@ -4,7 +4,7 @@
 
 A collection of skills for Codex, Claude Code, and Antigravity that I use for research and scientific software development. It covers research planning, literature searches, manuscript writing, figures, scientific computing, and code review. I update it as my work and needs evolve.
 
-In Codex, Claude Code, and Antigravity, the plugin provides **all 30 skills**, including a customized Ponytail coding mode, and the writing and scientific-code routing rules.
+In Codex, Claude Code, and Antigravity, the plugin provides **all 31 skills**, including a customized Ponytail coding mode, and the writing and scientific-code routing rules.
 
 ## Ask before changing the task
 
@@ -19,7 +19,7 @@ I recommend the following as a personal instruction across projects. It applies 
 
 ## Context cost
 
-With the plugin installed, each session carries about 6k tokens before any skill is used. About 4k are the names and descriptions of the 30 skills, which the hosts keep in context to choose skills, as the skill documentation for [Claude Code](https://code.claude.com/docs/en/skills) and [Codex](https://learn.chatgpt.com/docs/build-skills) describes. About 2k are the routing instructions for writing and scientific code. A startup hook supplies them in Codex and Claude Code, where every subagent also receives them, and `rules/AGENTS.md` supplies them in Antigravity. A skill's full instructions load only when it is used and then stay in the conversation. The number after each skill name in the [Skills](#skills) table gives the tokens the skill loads by default on each use, counting its `SKILL.md` and the reference files it reads by default. Reference files that only some tasks need add to it. The figures are token counts measured on Claude Opus 5.5 in October 2026, about 3.2 English characters per token for these files, fewer than the 3.5 that Anthropic's [glossary](https://platform.claude.com/docs/en/about-claude/glossary) gives for models before Claude 4.7. For files edited since that measurement, the figures are the measured counts scaled by the change in characters. Claude Code's file reader adds about 2 tokens per line for line numbers. Measured from Codex usage records in October 2026, the writing skill's files take about a third fewer tokens in Codex.
+With the plugin installed, each session carries about 6k tokens before any skill is used. About 4k are the names and descriptions of the 31 skills, which the hosts keep in context to choose skills, as the skill documentation for [Claude Code](https://code.claude.com/docs/en/skills) and [Codex](https://learn.chatgpt.com/docs/build-skills) describes. About 2k are the routing instructions for writing and scientific code. A startup hook supplies them in Codex and Claude Code, where every subagent also receives them, and `rules/AGENTS.md` supplies them in Antigravity. A skill's full instructions load only when it is used and then stay in the conversation. The number after each skill name in the [Skills](#skills) table gives the tokens the skill loads by default on each use, counting its `SKILL.md` and the reference files it reads by default. Reference files that only some tasks need add to it. The figures are token counts measured on Claude Opus 5.5 in October 2026, about 3.2 English characters per token for these files, fewer than the 3.5 that Anthropic's [glossary](https://platform.claude.com/docs/en/about-claude/glossary) gives for models before Claude 4.7. For files edited since that measurement, the figures are the measured counts scaled by the change in characters. Claude Code's file reader adds about 2 tokens per line for line numbers. Measured from Codex usage records in October 2026, the writing skill's files take about a third fewer tokens in Codex.
 
 A few skills cost much more than the others:
 
@@ -73,7 +73,7 @@ With a current Claude Code version, Python 3, and Node.js on your `PATH`, run th
 python3 scripts/install-claude.py
 ```
 
-The script builds a local marketplace under `~/.local/share/research-skills/claude-marketplace/` and installs `research-skills@research-skills` at user scope through the Claude CLI. It includes all 30 skills, their supporting files, and the writing hook. If the `claude` on your `PATH` is missing, fails to run, or is not the Claude Code you use, pass the current executable with `--claude-bin /path/to/claude` (on macOS, the script also checks the Claude desktop CLI location automatically). The script prints the executable it uses. See the [Claude Code marketplace guide](https://code.claude.com/docs/en/plugin-marketplaces) for local marketplace behavior.
+The script builds a local marketplace under `~/.local/share/research-skills/claude-marketplace/` and installs `research-skills@research-skills` at user scope through the Claude CLI. It includes all 31 skills, their supporting files, and the writing hook. If the `claude` on your `PATH` is missing, fails to run, or is not the Claude Code you use, pass the current executable with `--claude-bin /path/to/claude` (on macOS, the script also checks the Claude desktop CLI location automatically). The script prints the executable it uses. See the [Claude Code marketplace guide](https://code.claude.com/docs/en/plugin-marketplaces) for local marketplace behavior.
 
 Rerun the script after changing the source, then start a new Claude Code session. Sessions and workflows already running keep the previous copy until they end. In a new session, invoke a skill by name, for example `/research-skills:scientific-library-review`. If Claude Code also has the standalone Ponytail plugin, uninstall it so that its hooks and duplicate skills do not run alongside this plugin.
 
@@ -87,7 +87,7 @@ With Python 3 and Node.js installed, run this command from the checkout's root:
 python3 scripts/install-antigravity.py
 ```
 
-The script stages a native Antigravity plugin bundle into `~/.gemini/config/plugins/research-skills/` containing `plugin.json`, all 30 skills, and an always-on `rules/AGENTS.md` file rendered from the writing and scientific-code routing script with resolved skill paths. Skills and routing rules take effect automatically from the next turn without restarting Antigravity, and you can toggle the entire bundle on or off from the Customizations panel.
+The script stages a native Antigravity plugin bundle into `~/.gemini/config/plugins/research-skills/` containing `plugin.json`, all 31 skills, and an always-on `rules/AGENTS.md` file rendered from the writing and scientific-code routing script with resolved skill paths. Skills and routing rules take effect automatically from the next turn without restarting Antigravity, and you can toggle the entire bundle on or off from the Customizations panel.
 
 ## Skills
 
@@ -118,6 +118,7 @@ The number after each skill name gives the tokens the skill loads by default on 
 | [maintain-project-memory](plugins/research-skills/skills/maintain-project-memory/SKILL.md) (~4k) | Maintain project decisions, reusable lessons, evidence limits, and a durable entry for later sessions. | [6](#credit-6), [7](#credit-7), [12](#credit-12), [15](#credit-15), [22](#credit-22) |
 | [quantum-research-radar](plugins/research-skills/skills/quantum-research-radar/SKILL.md) (~4k) | Produce Chinese quantum research briefings and focused scans of recent work, including Quantum × AI. | — |
 | [physics-from-math-explainer](plugins/research-skills/skills/physics-from-math-explainer/SKILL.md) (~2k) | Explain physics-heavy mathematics with physical intuition and explicit conventions. | — |
+| [explain-method-differences](plugins/research-skills/skills/explain-method-differences/SKILL.md) (<1k) | Compare two methods at the step where they differ and distinguish observed results from mathematical guarantees. | — |
 | [tech-paper-template](plugins/research-skills/skills/tech-paper-template/SKILL.md) (~1k) | Build a technical paper’s argument, Introduction, and section structure. | [1](#credit-1) |
 | [benchmark-paper-template](plugins/research-skills/skills/benchmark-paper-template/SKILL.md) (~1k) | Plan or assess your benchmark paper’s evaluation gap, construction, measurement design, and findings, in any field. | [1](#credit-1) |
 | [research-writing-style](plugins/research-skills/skills/research-writing-style/SKILL.md) (~21k) | Draft, edit, and adversarially review documents that other people read, including a scientific library's guides and API reference, with mandatory review before delivery, a shorter path for local copyedits (~7k), and a review-only entry. | [3](#credit-3), [8](#credit-8), [9](#credit-9), [10](#credit-10), [12](#credit-12), [15](#credit-15), [17](#credit-17), [19](#credit-19), [22](#credit-22) |
