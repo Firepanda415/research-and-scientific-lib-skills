@@ -56,6 +56,13 @@ common-time task. A lower cost obtained by spending more of the allowed error
 budget shows better use of that budget, not by itself a better method, such as
 a better circuit-synthesis method.
 
+Before reading results, fix the instance set, the rule for excluding instances
+or runs, the definition of each metric and the treatment of failed or missing
+runs, because each of these choices made after seeing results can move the
+comparison toward the expected answer. Report a change made afterwards with its
+reason and its effect on the conclusion. An assessment checks that the
+comparison states them.
+
 Use fair bounded tuning for every compared method, including the proposed one,
 and report the search space, effort, selected settings, and meaningful
 sensitivity. When the claim concerns one configuration of the proposed method
@@ -69,6 +76,9 @@ comparison. They are not automatically a strong or weak baseline.
 
 Identify differences that could explain the gain. Select ablations and interaction
 checks that distinguish plausible explanations or test the claimed contribution.
+Check an explanation drawn from the instances where the method wins on instances
+with the same property where it loses and on instances without it where it still
+wins, since a property shared by the wins can be as common among the losses.
 Use seeds, regimes, datasets, accuracy targets, tails, or limiting cases where
 they materially affect the claim. A ranking at one accuracy target can reverse at
 another target a reader would reasonably use. Do not require every axis or
@@ -115,7 +125,10 @@ existing comparison, report which items it lacks.
 ## Report
 
 State the surviving claim, comparison and budget evidence, plausible alternative
-explanations, and any missing check that could change the conclusion. For design,
+explanations, and any missing check that could change the conclusion. When the
+ranking depends on a parameter such as problem size, accuracy target or noise
+level, give the value at which it reverses where the existing records determine
+it, and say so where they do not. For design,
 provide the proposed discriminating experiment; for execution, report actual
 results and limitations. Avoid a fixed report schema and never describe a
 planned experiment as completed evidence.

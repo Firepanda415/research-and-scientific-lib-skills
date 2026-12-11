@@ -33,6 +33,7 @@ Apply these points while designing. Before delivery, once the figure is rendered
 - Prefer vector output for line art and labels. Dense numerical layers may be rasterized to control file size and rendering cost; verify resolution at final size. A PDF wrapper alone does not prove vector content.
 - Check text and line visibility after scaling. Use accessible palettes and redundant encoding when needed to distinguish series. Fonts and dimensions follow the venue and final layout rather than a fixed canvas.
 - Captions must state what is shown and the scope needed to interpret it. Lead with a finding when that suits the figure; a circuit or setup diagram need not invent an experimental conclusion.
+- On a slide or in a report, write the title as what the data show, not as the topic's name, so the titles read in order give the argument. One slide carries one main point.
 
 ## Delivery
 

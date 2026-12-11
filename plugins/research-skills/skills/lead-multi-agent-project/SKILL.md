@@ -11,7 +11,7 @@ Read each reference when its step applies, and reload lost guidance after compac
 
 ## Roles
 
-Before starting, map the user's roles to models and sessions. For scientific software, assign CODE and MATH production and review separately.
+For scientific software, assign CODE and MATH production and review separately.
 
 - **User.** Approves the plan, scope and behavior changes, extra default-path costs, and each push, main-branch merge, release and archive.
 - **Principal.** Owns planning, integration, checks, records and delivery. By default it also takes the worker role with the same model, not merely vendor, unless the user assigns a separate session. Verify and record the overlap before production. Other production and substantive fixes, including integration fixes, go to their workers. It alone operates another vendor's desktop app.
@@ -43,7 +43,7 @@ Record the settings, review basis, runner or environment, worktree rules, memory
 
 ## Order of the work
 
-1. **Plan** ([plan-and-dispatch.md](references/plan-and-dispatch.md)). Triage first. Have the MATH worker derive foreseeable new claims for independent review. Identify the critical path and worthwhile parallel work. The user approves the plan before implementation.
+1. **Plan** ([plan-and-dispatch.md](references/plan-and-dispatch.md)). Triage first. Have the MATH worker derive foreseeable new claims for independent review. Identify the critical path and worthwhile parallel work.
 2. **Assign work** (same reference). Assign complete outcomes under the approved roles and stage gates, including routine caller, test, text and output updates. Parallel jobs own disjoint files or, in fix rounds, named disjoint regions. Develop code first, then documentation after code review converges, then by default notebooks at release.
 3. **Implement.** The CODE worker copies qualified derivations verbatim, derives none and updates every place stating a changed claim. Assign independent review to the batch.
 4. **Integrate** with checks graded by what the change can affect ([integration-and-review.md](references/integration-and-review.md), also for steps 5 to 7).
@@ -54,7 +54,7 @@ Record the settings, review basis, runner or environment, worktree rules, memory
 
 Once the user approves the plan, carry out the work it authorizes. Ask the user for a decision only after finishing authorized work that makes it concrete and reviewable, so their answer is the last step.
 
-Checkpoints report progress. When a dependency, review, changed premise, scope/authority or resource limit blocks work, report it and continue unaffected authorized work. Before a continuation, identify what existing authority could not finish.
+Checkpoints report progress. A message to the user names each job, round, finding, session and agent by the work it does, with its label in parentheses, since the user does not hold the ledger. When a dependency, review, changed premise, scope/authority or resource limit blocks work, report it and continue unaffected authorized work. Before a continuation, identify what existing authority could not finish.
 
 ## Producing and qualifying mathematics
 
@@ -77,7 +77,7 @@ A finding is a claim, not a task. On every report, fix reviews, mathematics answ
 
 ## Decisions with the counselor
 
-The principal and counselor take only delegated decisions. Request the counselor with the evidence needed to decide. Source/ref updates, settled dispositions and qualified local text stay with the principal. Read [counselor.md](references/counselor.md) before a necessary request. Agreement settles a decision, not scientific correctness.
+Request the counselor with the evidence needed to decide. Source/ref updates, settled dispositions and qualified local text stay with the principal. Read [counselor.md](references/counselor.md) before a necessary request. Agreement settles a decision, not scientific correctness.
 
 ## Standing rules
 

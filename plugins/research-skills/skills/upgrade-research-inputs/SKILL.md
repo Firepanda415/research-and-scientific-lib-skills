@@ -21,7 +21,11 @@ Search by mechanism and mathematical structure as well as current terminology.
   Distinguish a paper's reported result from independent proof or reproduction.
 - Look for the strongest alternative and relevant counterevidence when judging
   novelty, validity, or an improvement. Several papers using the same evidence
-  do not supply independent confirmation.
+  do not supply independent confirmation. Neither do several models or agents
+  that give the same answer, because models from different vendors make many
+  of the same errors. A second model or agent adds evidence when it checks the
+  first one's sources, method and arithmetic, and a disagreement between them
+  marks what to inspect.
 - A bounded search with no match does not prove novelty. State the meaningful
   search/access limits without turning them into a blanket disclaimer.
 - Verify changeable facts using current authoritative sources. Do not infer
