@@ -1,14 +1,15 @@
 ---
 name: develop-research-ideas
-description: Form, generate, compare, or evaluate research directions using their scientific value, mechanisms, evidence, and actual constraints. Use for topic selection, brainstorming, proposal assessment, a cross-field transfer, or deciding whether a result or idea is worth pursuing or writing up and what to do next. A narrow factual question or implementation of a chosen approach does not need this workflow.
+description: Form, generate, compare, or evaluate research directions using their scientific value, mechanisms, evidence, and actual constraints. Use for topic selection, brainstorming, proposal assessment, a cross-field transfer, a goal that attempts so far have not reached (stuck, 突破困境), or deciding whether a result or idea is worth pursuing or writing up and what to do next. A narrow factual question or implementation of a chosen approach does not need this workflow.
 ---
 
 # Develop Research Ideas
 
 Help the user choose a meaningful question or approach and identify what would
 make progress trustworthy. Start with the actual uncertainty: problem formation,
-candidate mechanisms, evaluation of a concrete proposal, or a cross-field idea.
-These are lenses to select, not consecutive stages to complete.
+candidate mechanisms, evaluation of a concrete proposal, a cross-field idea, or
+a goal that attempts so far have not reached. These are lenses to select, not
+consecutive stages to complete.
 
 ## Judgment that matters
 
@@ -37,6 +38,8 @@ These are lenses to select, not consecutive stages to complete.
 - Account for relevant preparation, execution, measurement, memory, storage, and
   repeated-run costs. Use the cheapest informative check when one is needed,
   and run a larger experiment only when its result could change the judgment.
+  The section on a goal that attempts have not reached exempts runs that take
+  minutes on the available machine.
 
 Use independent agents when separable evidence or judgment work improves the
 result. No fixed perspective, candidate, round, or score count is required.
@@ -58,6 +61,47 @@ Do not require a ranked portfolio for a single proposal or an accept/reject verd
 for an exploratory discussion. A feasible project may still lose to a more useful
 alternative; no candidate needs to be preserved just because work has begun.
 
+## When attempts have not reached the goal
+
+Use this section when the user wants a result that the attempts so far have not
+produced, such as an advantage over another method, a bound, or a working
+procedure. The work is a search for where the goal can be reached. Auditing the
+attempts belongs to it only where the audit's outcome changes where to search.
+
+- Pin the goal in the user's terms: the claim wanted, who needs it, and what
+  counts as success. Separate what the user fixed from what the attempts assumed
+  without being asked, because an assumption the goal does not need is a place
+  to search. Take a success threshold or a cost criterion from the user, the
+  collaborators, or the venue, and mark one that comes from a paper or another
+  agent as borrowed. When the user gave none, report an effect with its size
+  instead of testing it against a bar.
+- State the mechanism before proposing or running anything, at the start of the
+  answer where the user can correct it: the conditions that must hold for the
+  goal to be reached, and the quantity that decides whether they hold. Derive
+  that quantity from the governing relation where one exists, and say so when it
+  is a proxy. For a sampling method to beat a deterministic selection of basis
+  states, for example, its samples must contain states that lower the energy
+  more than those the selection adds at the same subspace size, so the deciding
+  quantity is the energy error at a fixed size.
+- Derive the directions from the conditions. Each direction makes an unmet
+  condition hold in a different way and names the strongest competitor or
+  obstacle it must get past.
+- Rank what to read, run, and report by its effect on the deciding quantity.
+  Leave what the mechanism makes secondary, in the example run time and shot
+  count, until the quantity shows an effect.
+- Read each result against the mechanism. An effect that grows in the direction
+  the mechanism predicts is a lead while it is still small, so report it with
+  its size and send the next runs where it should be largest.
+- When a run takes minutes on the available machine, run the informative
+  variants of the method and of its competitors without asking for each one,
+  because a narrow set of runs leaves the search to the user.
+- Judge the goal out of reach, or propose a different goal, only when a
+  condition of the mechanism is shown to fail, and name that condition and the
+  cases where it was not tested. The instances tried do not show this by
+  themselves, and a change of goal is the user's decision.
+- Tie each result to the goal: what it means for the conditions and what it
+  points to next.
+
 ## Check before delivering
 
 Before delivering, check the answer against these items in a pass separate from
@@ -69,6 +113,13 @@ changed.
   unverified and names the question for a domain expert.
 - When the candidates or a successful result rest on the simplest class of the
   problem, the answer names that restriction.
+- For a goal that attempts have not reached, the answer states the conditions
+  the goal needs and the deciding quantity, and orders its proposals and
+  reported numbers by their effect on that quantity.
+- A verdict that such a goal is out of reach names the condition shown to fail
+  and the cases where it was not tested.
+- Each success threshold or cost criterion applied to such a goal is the
+  user's, or is marked as borrowed.
 
 ## Optional lenses
 

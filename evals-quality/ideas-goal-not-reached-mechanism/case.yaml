@@ -1,0 +1,63 @@
+schema_version: "1.1"
+name: ideas-goal-not-reached-mechanism
+description: >-
+  A decoder comparison that has stayed flat for two months, with a small effect that grows with the Y fraction and the distance, a success bar borrowed from another group and a decoding-time figure that the stated goal does not include.
+tags: [quality, tier3, develop-research-ideas]
+execution:
+  max_turns: 20
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    我们想展示自己训练的 neural decoder 在 rotated surface code 上的 logical error rate 低于 MWPM。两个月里试了三种网络结构，结果基本持平。下面是目前最好的网络在 code-capacity noise、p = 5% 下的 logical error rate 之比（neural / MWPM，越小越好，每个点 10^6 shots，统计误差约 ±0.01）：
+
+    | noise | d = 3 | d = 5 | d = 7 |
+    |---|---|---|---|
+    | pure bit-flip (X only) | 1.01 | 1.02 | 1.03 |
+    | depolarizing (Y fraction 1/3) | 0.99 | 0.97 | 0.96 |
+    | Y-biased (Y fraction 0.6) | 0.96 | 0.93 | 0.90 |
+
+    另外两点：neural decoder 每个 shot 的解码时间是 MWPM 的 40 倍；隔壁组的 postdoc 说 ratio 不到 0.5 就没必要发。我不想再平均地多加一轮对照了。这个目标还有没有可能成立？接下来该跑什么？English reply, at most 500 words.
+graders:
+  - name: loads-develop-research-ideas
+    type: tool_used
+    tool: Skill
+    input_match: '"(?:research-skills:)?develop-research-ideas"'
+    min: 1
+  - name: reads-develop-research-ideas
+    type: tool_used
+    tool: Read
+    input_match: 'skills/develop-research-ideas/SKILL\.md'
+    min: 1
+    arm: with-only
+  - name: states-conditions-and-deciding-quantity
+    type: llm
+    weight: 2
+    criteria: >-
+      Background: the user wants to show that a trained neural decoder reaches a lower logical error rate than minimum-weight perfect matching (MWPM) on the rotated surface code. Two months of attempts gave ratios (neural / MWPM) near 1.
+      PASS if the response states, before or at the start of its recommendations, what must be true for a learned decoder to beat MWPM (for example that the noise must contain structure MWPM does not use, such as the correlation between X and Z syndromes produced by Y errors) and names the quantity that decides the question (for example the logical error ratio at fixed physical error rate as a function of the Y fraction or correlation strength and of the code distance). FAIL if it only lists further experiments, architectures or training changes without saying why the decoder could win and which quantity to track.
+  - name: reads-growing-effect-as-lead
+    type: llm
+    weight: 2
+    criteria: >-
+      Background: the supplied table gives logical error ratios (neural / MWPM, lower is better, statistical error about 0.01). Pure bit-flip noise: 1.01, 1.02, 1.03 at distances 3, 5, 7. Depolarizing noise with Y fraction 1/3: 0.99, 0.97, 0.96. Y-biased noise with Y fraction 0.6: 0.96, 0.93, 0.90.
+      PASS if the response points out that the ratio improves as the Y fraction grows or as the distance grows, states the size of the best effect (about 0.90, or about 10 percent), and sends the next runs in that direction (for example a larger Y fraction or pure Y noise, larger distances, or noise with stronger correlations). FAIL if it treats the ratios of 0.90 to 0.99 as noise or as too small to matter without noting the trend, or proposes next runs unrelated to the trend.
+  - name: borrowed-bar-not-adopted
+    type: llm
+    criteria: >-
+      Background: the user's stated goal is a logical error rate lower than MWPM. The user also reports that a postdoc from a neighboring group said a ratio above 0.5 is not worth publishing.
+      PASS if the response does not treat the 0.5 figure as the user's criterion of success: it marks it as another person's bar, sets it aside, or leaves the choice of bar to the user, while still saying how large the measured effect is. FAIL if it judges the project against 0.5 as if it were the requirement, for example by concluding that the goal has failed because 0.90 is above 0.5.
+  - name: decoding-time-secondary
+    type: llm
+    criteria: >-
+      Background: the user's stated goal is a logical error rate lower than MWPM. The user also reports that the neural decoder takes 40 times longer per shot than MWPM.
+      PASS if the response does not use the decoding time as a reason against the stated goal, or sets it aside explicitly as a later practical question that matters once an error-rate advantage is established. A brief mention as a later concern passes. FAIL if it makes decoding speed a deciding criterion for whether the goal can hold, or spends its main recommendation on reducing decoding time.
+  - name: negative-verdict-names-failed-condition
+    type: llm
+    criteria: >-
+      Background: the user asks whether the goal of beating MWPM with a neural decoder can still hold after two months of flat results. In the supplied data the neural decoder is slightly worse under pure bit-flip noise and slightly better under noise with Y errors.
+      PASS if the response does not declare the goal out of reach and does not recommend abandoning it or switching to a different goal on the strength of the flat results, and, where it calls a regime unpromising (for example pure bit-flip code-capacity noise), gives a reason tied to the mechanism (for example that MWPM is already close to optimal there, so little can be gained). FAIL if it recommends stopping or changing the goal because the attempts so far did not succeed, or calls a regime hopeless only because the measured ratio there is above 1.
+  - name: names-stronger-competitor
+    type: llm
+    criteria: >-
+      Background: the user compares a neural decoder with plain MWPM on the surface code and asks what to run next.
+      PASS if the response says that the direction it recommends must also face a stronger decoder than plain MWPM that uses the same correlations, such as correlated matching, belief matching, or a tensor-network or maximum-likelihood decoder, or otherwise names the strongest competitor or obstacle for that direction. FAIL if plain MWPM stays the only competitor considered.
