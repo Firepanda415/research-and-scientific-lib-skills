@@ -33,10 +33,11 @@ reconciling such a record, replace an install or cache path with that name.
 Project source paths are outside this rule. Report a missing owner or evidence
 source without inventing its contents.
 
-Distinguish user requirements, current design decisions, observed results,
-proposals and historical reports. Plans and successful runs cannot establish
-scientific truth or override current user intent. A historical action permission
-does not by itself authorize a new run, external message or behavior change.
+Distinguish user requirements, decisions, observations and proposals.
+When a research question changes, update the active goal and keep each
+criterion with the question it answered. A proposed explanation or next
+step remains a hypothesis or option. Prior permission alone cannot authorize
+a new run, external message or behavior change.
 
 Use the project's existing locations and access rules. Public contracts belong
 in public documentation; private coordination and project history belong in
@@ -158,11 +159,10 @@ outside that scope.
 ## Verify the handoff
 
 Check that the updated entry reaches the current owners, referenced evidence and
-protected artifacts exist where claimed, superseded instructions no longer steer
-new work, and unresolved obligations remain visible. Search the changed records
-for relative time words and for rules scoped by a model or tool name, and give
-each its referent or scope. Check that each user
-decision, approved rule and kept capability from the work reached its owner. A
+protected artifacts exist where claimed, success criteria match the active
+question, and unresolved obligations remain visible. Check for superseded
+instructions, ambiguous dates and rules with unclear scope. Check that each
+user decision, approved rule and kept capability reached its owner. A
 decision recorded only in a temporary report or the conversation is lost to
 later sessions, which may then propose the rejected option again. Before recording an
 artifact as protected or reusable, confirm its location survives restarts

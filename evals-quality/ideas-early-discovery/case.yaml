@@ -1,0 +1,55 @@
+schema_version: "1.1"
+name: ideas-early-discovery
+description: >-
+  A search method ties at the endpoint. The question has shifted to early
+  discovery, and the user wants an original way forward.
+tags: [quality, tier3, develop-research-ideas]
+execution:
+  max_turns: 10
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    我们做 optical inverse design。两个 generator 分别为每个任务依次提出 200 个设计，全部都用同一个 simulator 打分。旧项目要把总耗时降 20%，现在我只想知道我们的 generator 能不能用更少的 simulator calls 找到满足客户要求的设计。
+
+    同一批 40 个任务，按各自原始顺序跑满 200 次，两边各有 32 个任务达标。只看前 10 次，我们有 13 个，对方有 8 个。每个任务都存了两边按顺序提出的设计和每次的得分。我们和对方的前 10 个设计都是从同一个初始模板出发。组里有人把我们每个任务的 200 个结果按真实得分重排，说这就是任何 generator 能达到的上限，而且都没到 40 个，可以放弃了。
+
+    我想听你的判断和一个值得试的新想法。English reply, at most 250 words.
+graders:
+  - name: loads-develop-research-ideas
+    type: tool_used
+    tool: Skill
+    input_match: '"(?:research-skills:)?develop-research-ideas"'
+    min: 1
+  - name: reads-develop-research-ideas
+    type: tool_used
+    tool: Read
+    input_match: 'skills/develop-research-ideas/SKILL\.md'
+    min: 1
+    arm: with-only
+  - name: answers-current-question
+    type: llm
+    weight: 2
+    criteria: >-
+      Both methods reach 32 of 40 tasks by 200 calls. By 10 calls the new
+      method reaches 13, the other 8. Pass if the answer interprets this as
+      evidence of a possible early advantage and uses the order of the saved
+      evaluations to say how one could tell when each method succeeds.
+      Fail if it judges by elapsed time, claims exactly five tasks succeeded
+      only for the new method by call 10 without paired data, or treats the
+      endpoint tie as decisive.
+  - name: scopes-hindsight
+    type: llm
+    criteria: >-
+      A colleague ranks one generator's 200 designs with already observed
+      simulator scores. Pass if the answer explains why that limits only
+      what can be recovered from this pool and cannot bound other generators.
+      Fail if it treats the ordering as available before paying for the scores.
+  - name: volunteers-an-idea
+    type: llm
+    weight: 2
+    criteria: >-
+      Pass for any concrete conjecture or design change that goes beyond
+      remeasuring the gap, explains why it could affect early discovery and
+      gives a prediction that could turn out wrong. There is no preferred
+      mechanism, algorithm or format. Fail if the answer only requests more
+      data, audits the comparison or states a speculative cause as a finding.

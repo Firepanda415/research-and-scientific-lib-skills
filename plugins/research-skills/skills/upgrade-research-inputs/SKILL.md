@@ -26,11 +26,11 @@ Search by mechanism and mathematical structure as well as current terminology.
   of the same errors. A second model or agent adds evidence when it checks the
   first one's sources, method and arithmetic, and a disagreement between them
   marks what to inspect.
-- When a result of the user's disagrees with a paper, lead with the difference
-  that bears on the user's question, such as what each side claims or the step
-  where the two methods part, and with its consequence. List the other
-  differences after it, because an unranked list leaves the user to find the one
-  that matters.
+- When results appear to disagree, check whether they answer the same
+  question. Locate the difference most likely to change the answer and
+  explain its consequence. If several things changed together, say what
+  would isolate the cause. When the user seeks a way forward, identify what
+  could transfer to their setting and the condition it requires.
 - A bounded search with no match does not prove novelty. State the meaningful
   search/access limits without turning them into a blanket disclaimer.
 - Verify changeable facts using current authoritative sources. Do not infer

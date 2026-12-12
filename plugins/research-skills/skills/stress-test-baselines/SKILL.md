@@ -10,12 +10,12 @@ description: "Assess, design, or run fair research comparisons and ablation stud
 - **Assess:** inspect existing methods, results, budgets, and claim wording. In a
   referee review, decide whether missing comparisons materially affect the
   conclusion; do not require or launch a new study to complete the review.
-- **Design:** propose the smallest comparison that can resolve the uncertainty,
-  with a compute and storage budget and a stopping condition.
-- **Execute:** perform and verify the authorized comparisons. Reuse valid existing
-  results; start with a small representative case before expensive work. If no
-  budget is stated or inferable, run the small representative case, report its
-  measured cost and the planned comparison set, and get approval before scaling.
+- **Design:** choose a comparison whose outcomes distinguish the leading
+  explanations. Give the resource needs and what would settle the question.
+- **Execute:** perform and verify the authorized comparisons. Reuse valid
+  results. Explore inexpensive variants on all sides within scope. Estimate
+  total cost including repetitions, using a small case when needed. Get
+  approval before expanding into costly work beyond the authorization.
 
 Use the user's request to select the mode. An execution request should finish
 with results rather than another plan. A review or design request does not
@@ -23,45 +23,32 @@ authorize an expensive experiment campaign.
 
 ## Establish the comparison
 
-Infer the claimed improvement, relevant competitors, metrics, regime, and
-available budgets from the supplied paper, code, or artifacts. Ask only for
-missing information that changes the decision and cannot be inferred. Distinguish
-unavailable evidence from evidence of failure.
+Start from the user's claim. Identify what varies, what is held fixed and
+what result would answer it. A paper or prior run can suggest settings.
+If changing the comparator, constraint or downstream procedure changes the
+question, report the two answers separately. A comparison isolating one
+component and a comparison of the best complete methods can both be useful.
 
-Choose a strong feasible baseline for the actual use case. Fairness means making
-the comparison's constrained and measured resources explicit, not forcing every
-resource to be equal simultaneously. For quantum computing this can include
-accuracy, problem size, state preparation, measurement shots, classical work,
-runtime, peak memory, and access assumptions. Compare like quantities.
-Run compared methods in the environment the project declares, or record the
-one chosen when none is declared, and keep it the same for every method or
-report how the environments differ, because runtime and memory depend on
-hardware, library versions, threads and precision.
+Choose a strong feasible baseline for the actual use case. Make the access
+assumptions, resource constraints and measured costs explicit. Use the
+project's declared environment, or record the one chosen. Keep it the same
+across methods or report differences that could affect the comparison.
 
-Before expanding numerical tuning, check whether a baseline admits an analytical
-simplification or a better implementation within the same allowed capabilities.
-For quantum resource comparisons, this can mean compiling a group of commuting or
-exactly solvable terms into one implementable block, replacing a decomposed
-sequence with an equivalent gate the platform already provides, or merging
-adjacent compatible gates.
-Verify the identity in the representation used and count the resources needed
-to realize it. Reassess the size and explanation of the gain against that baseline
-before proposing more runs.
+Before expanding numerical tuning, look for an analytical simplification or
+a better implementation under the same constraints. Verify any equivalence
+in the representation used and account for the resources needed to realize
+it. Reassess the gain against that baseline.
 
-Match the requested outputs as well as the accuracy threshold. For time-evolution
-comparisons, distinguish accuracy at each method's own step endpoints from
-accuracy at common requested observation times. State which task the evidence
-supports, including any partial final steps or extra readout needed for the
-common-time task. A lower cost obtained by spending more of the allowed error
-budget shows better use of that budget, not by itself a better method, such as
-a better circuit-synthesis method.
+Match the requested outputs as well as the accuracy threshold. For example,
+when observation times are prescribed, count any extra work to deliver
+values at those times. Distinguish better use of the allowed error budget
+from an improvement at equal error.
 
-Before reading results, fix the instance set, the rule for excluding instances
-or runs, the definition of each metric and the treatment of failed or missing
-runs, because each of these choices made after seeing results can move the
-comparison toward the expected answer. Report a change made afterwards with its
-reason and its effect on the conclusion. An assessment checks that the
-comparison states them.
+For a confirmatory comparison, fix the instances, exclusions, metrics and
+treatment of failed or missing runs before seeing results. In exploration,
+follow promising leads freely. Label patterns selected after seeing the data
+as exploratory until independently confirmed. Report consequential changes
+and their effects. Distinguish missing evidence from evidence of failure.
 
 Use fair bounded tuning for every compared method, including the proposed one,
 and report the search space, effort, selected settings, and meaningful
@@ -70,23 +57,17 @@ across instances, choose a single shared setting by a stated rule. Picking each
 instance's best setting by the evaluation metric is then oracle selection, unless
 per-instance selection is part of the method and uses only information available
 when the method is applied, or the claim is explicitly about per-instance
-tuning. A search revised after seeing results is acceptable when the revision is
-reported and every instance is rerun. Default settings are acceptable when justified for the
-comparison. They are not automatically a strong or weak baseline.
+tuning. A revised claim over the full set needs the revised rule applied to
+every instance, reusing valid records. Justify any use of defaults by the
+comparison they serve.
 
 Identify differences that could explain the gain. Select ablations and interaction
 checks that distinguish plausible explanations or test the claimed contribution.
-Check an explanation drawn from the instances where the method wins on instances
-with the same property where it loses and on instances without it where it still
-wins, since a property shared by the wins can be as common among the losses.
-Use seeds, regimes, datasets, accuracy targets, tails, or limiting cases where
-they materially affect the claim. A ranking at one accuracy target can reverse at
-another target a reader would reasonably use. Do not require every axis or
-component to be tested, and do not run a full Cartesian sweep without a
-decision-relevant reason and budget. For a selected configuration close to an
-acceptance threshold, use existing records first to assess whether a nearby
-threshold or a configuration with more error margin changes the conclusion.
-Distinguish that sensitivity check from an optimality claim over untested settings.
+Check whether a property invoked to explain a win also occurs in losses or
+is absent in other wins. Choose sensitivity checks that matter to the claim.
+Near an acceptance threshold, use existing records to see whether changing
+the threshold or allowing more error margin reverses the ranking. That
+check leaves the optimum over untested settings open.
 
 For an ablation study, identify what is removed and which outcome can reveal its
 contribution, and check interactions when removing components separately could
@@ -99,9 +80,10 @@ Keep the relevant oracle independent of the ablated component. Passing all
 remaining tests does not by itself establish that removed code or evidence was
 unnecessary.
 
-Stop adding comparisons when the requested decision is supported, the authorized
-budget is reached, or the remaining uncertainty is better handled by narrowing
-the claim. A bounded negative or inconclusive result is a valid outcome.
+Stop when the requested decision is supported or the authorized budget is
+reached. A negative result can settle a particular comparison. If the user
+seeks a way forward, identify what blocked the effect there and the change
+most likely to remove that obstacle within the original goal.
 
 ## Check before reporting
 
@@ -113,8 +95,8 @@ existing comparison, report which items it lacks.
   search space and selected setting.
 - A configuration claimed across instances was chosen by a stated rule, or its
   per-instance selection falls under one of the exceptions above.
-- The compared outputs answer the same task, such as values at common
-  observation times when that is the task.
+- The compared outputs answer the same task. When the comparator or
+  constraints change, each conclusion names the comparison it rests on.
 - Compared methods ran in the same environment, or the report states how the
   environments differ, and each measured result names its environment and code
   revision, plus the commands when a reader needs them to reproduce it.

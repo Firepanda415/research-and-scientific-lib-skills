@@ -62,6 +62,8 @@ test('writing routing reaches sessions and subagents with stdin open', async () 
     assert.match(context, /When the readers are unclear, treat the text as the user's own/);
     assert.match(context, /code comments, docstrings, commit messages and pull-request descriptions/);
     assert.match(context, /Before the first edit that can change what scientific or numerical code computes/);
+    assert.match(context, /Volunteer promising conjectures/);
+    assert.match(context, /the user's current criterion distinct from earlier goals/);
   }
   const invalid = spawnSync(process.execPath, [script, 'InvalidEvent'], { encoding: 'utf8' });
   assert.equal(invalid.status, 1);

@@ -14,10 +14,13 @@ agent or model. The repository outlives them, and the people who maintain it may
 use none of them. For this reason the comment that marks a deliberate shortcut
 is `shortcut:` here, where upstream Ponytail writes `ponytail:`.
 
-Extend an existing rule when it already covers the issue. Generalize lessons
-from individual incidents, with at most one short example. Put topic-specific
-detail in references, state when to read them, and keep required checks in the
-skill's review section.
+For open-ended work, leave the approach to the agent. Give it room to
+propose and test ideas that may be wrong. Add a constraint when it addresses
+a recurring error or protects a concrete requirement. Extend an existing
+rule when it already covers the issue. Generalize lessons from individual
+incidents, with at most one short example. Put topic-specific detail in
+references, state when to read them, and keep required checks in the skill's
+review section.
 
 A rule that must fire belongs in `SKILL.md`, in its generation text or evidence
 table, worded as an event, an action and its evidence, because agents rarely open
