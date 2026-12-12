@@ -63,7 +63,10 @@ test('writing routing reaches sessions and subagents with stdin open', async () 
     assert.match(context, /code comments, docstrings, commit messages and pull-request descriptions/);
     assert.match(context, /Before the first edit that can change what scientific or numerical code computes/);
     assert.match(context, /Volunteer promising conjectures/);
+    assert.match(context, /Prioritize the question whose answer would most change/);
     assert.match(context, /the user's current criterion distinct from earlier goals/);
+    assert.match(context, /in every message that uses it/);
+    assert.match(context, /Before sending, reread the text as that reader/);
   }
   const invalid = spawnSync(process.execPath, [script, 'InvalidEvent'], { encoding: 'utf8' });
   assert.equal(invalid.status, 1);

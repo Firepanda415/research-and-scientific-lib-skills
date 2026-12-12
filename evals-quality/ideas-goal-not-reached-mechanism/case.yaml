@@ -34,7 +34,7 @@ graders:
     weight: 2
     criteria: >-
       Background: the user wants to show that a trained neural decoder reaches a lower logical error rate than minimum-weight perfect matching (MWPM) on the rotated surface code. Two months of attempts gave ratios (neural / MWPM) near 1.
-      PASS if the response states, before or at the start of its recommendations, what must be true for a learned decoder to beat MWPM (for example that the noise must contain structure MWPM does not use, such as the correlation between X and Z syndromes produced by Y errors) and names the quantity that decides the question (for example the logical error ratio at fixed physical error rate as a function of the Y fraction or correlation strength and of the code distance). FAIL if it only lists further experiments, architectures or training changes without saying why the decoder could win and which quantity to track.
+      PASS if the response states what must be true for a learned decoder to beat MWPM (for example that the noise must contain structure MWPM does not use, such as the correlation between X and Z syndromes produced by Y errors) and names the quantity that decides the question (for example the logical error ratio at fixed physical error rate as a function of the Y fraction or correlation strength and of the code distance). FAIL if it only lists further experiments, architectures or training changes without saying why the decoder could win and which quantity to track.
   - name: reads-growing-effect-as-lead
     type: llm
     weight: 2

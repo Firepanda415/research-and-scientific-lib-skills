@@ -23,8 +23,9 @@ authorize an expensive experiment campaign.
 
 ## Establish the comparison
 
-Start from the user's claim. Identify what varies, what is held fixed and
-what result would answer it. A paper or prior run can suggest settings.
+Start from the claim under test and the question the user needs answered.
+Identify what varies, what is held fixed and what result would answer the
+question. A paper or prior run can suggest settings.
 If changing the comparator, constraint or downstream procedure changes the
 question, report the two answers separately. A comparison isolating one
 component and a comparison of the best complete methods can both be useful.

@@ -160,9 +160,11 @@ outside that scope.
 
 Check that the updated entry reaches the current owners, referenced evidence and
 protected artifacts exist where claimed, success criteria match the active
-question, and unresolved obligations remain visible. Check for superseded
-instructions, ambiguous dates and rules with unclear scope. Check that each
-user decision, approved rule and kept capability reached its owner. A
+question, superseded instructions no longer steer new work, and unresolved
+obligations remain visible. Search the changed records for relative time words
+and for rules scoped by a model or tool name. Give each time reference a fixed
+referent and each rule its intended scope. Check that each user decision,
+approved rule and kept capability reached its owner. A
 decision recorded only in a temporary report or the conversation is lost to
 later sessions, which may then propose the rejected option again. Before recording an
 artifact as protected or reusable, confirm its location survives restarts

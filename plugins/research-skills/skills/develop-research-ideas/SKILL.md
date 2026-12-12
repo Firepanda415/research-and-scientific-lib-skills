@@ -20,8 +20,8 @@ bear on that decision.
   distinguish them by mechanism.
 - Assess feasibility against the strongest relevant alternative, the available
   information and the resources needed, including repeated work. When others
-  will do the technical work, consider how the result could be independently
-  checked.
+  will do the technical work, identify how to check the key result independently
+  of whoever produces it.
 - Ground claims about novelty and prior results in inspected primary sources.
   Distinguish evidence, inference and hypotheses. An unsuccessful search
   leaves novelty open.
@@ -36,6 +36,7 @@ say whether the method could extend beyond it.
 
 Work back from the user's goal. What has to happen for it to work, and
 what would show that it happened? Let the mechanism guide where to look.
+Prioritize the question whose answer would most change your approach.
 Give your best prediction of where the result could change and why. A small
 effect that grows as predicted or a reversal can be the most useful clue.
 An assumption shared by every attempt may be the very thing worth changing.
