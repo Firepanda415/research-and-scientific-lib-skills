@@ -4,9 +4,11 @@ Read when integrating a job, preparing or requesting a review round, or planning
 
 ## Graded integration checks
 
-Apply the expensive-check rules below before a formal review round. An individual review or a correction-verification message does not itself trigger a suite. At integration a full suite is needed only in the third and last cases below. The release step says when it runs at the release.
+The principal checks the cumulative diff from job base to integration candidate independently of the hand-in. [Review lost checks](#when-tests-change), including those hidden by fixture or parameter changes.
 
-- A fast-forward to the tree the worker tested: check the diff scope only.
+Individual reviews and fix verification alone trigger no suite. Apply the expensive-check rules before formal rounds and the release rules at release.
+
+- A fast-forward to the tested tree needs only the above checks and scope confirmation.
 - A rebase that brings in only files the job does not own: run the job's tests, the repository-wide consistency tests (tests of the whole repository's registries and documentation references), the linter and the project's policy lints (its own lints of the source and the rendered documentation).
 - A rebase that touches the job's code files, or that needed conflict resolution: run the full suite.
 - A documentation-only change: confirm that executable code and runtime-consumed values are unchanged, and run the required documentation checks on the assembled result. Execute examples when their executable content changed or their validity is uncertain. Pure prose edits trigger neither the library suite nor a new fix round.
@@ -15,7 +17,13 @@ Apply the expensive-check rules below before a formal review round. An individua
 
 Before a rebase, make a backup branch at the worker's final revision, and resolve mechanical conflicts from both sides' intent. Substantive code changes go to the assigned CODE worker, including the principal only when it holds that role. Before a destructive Git operation in a shared clone, read `git reflog -3` and compare HEAD with the expectation. Log the integrated revision and results, and tell running jobs their new base. Avoid competing full suites on one machine. Every unresolved obligation gets an owner in the ledger at once.
 
-The gate reads every failed test line, not the count against the known-failure list. (NWQLib 1.0: a cross-job test staleness was fast-forwarded past once.) When one job changes a contract that another job's tests assert, merge the contract change first and rerun the other job's covering tests before its merge, or name the changed contract in the later brief's seams. Review integrated jobs while dependent jobs still run: a defect found there goes to the running owner instead of a follow-up.
+Read every failed test line. When one job changes a contract another job's tests assert, integrate the contract first and rerun the affected tests before integrating the other job, or name the changed contract in the later brief. Review integrated jobs while dependent jobs still run so defects reach the active owner.
+
+## When tests change
+
+Give the paired CODE reviewer both revisions and the approved scope. The reviewer first reconstructs user actions and expected effects from the old test, then replays them on the integration candidate within authorized limits. Report the result, any costs and what survives reopening where relevant. Give an independent verdict per behavior and flag gaps. If a retired setup now fails early, use a valid setup to test the still-supported steps.
+
+The principal records each decision with that verdict. For each accepted change cite equivalent coverage, authority to retire that behavior or independent evidence correcting the old expectation and a check of the correction. Changed formulas, premises or tolerances require MATH and independent review. Return regressions to CODE to fix the implementation and restore coverage before paired verification and integration. Only unresolved capability, cost or acceptance choices outside existing authority go to the user.
 
 ## Before each formal round
 

@@ -5,7 +5,7 @@ description: Lead a multi-agent engineering project, such as a scientific-softwa
 
 # Lead a multi-agent project
 
-The principal carries out the plan through planning, dispatch, coordination, integration, acceptance and delivery. "Implement the plan" assigns this leadership responsibility. Count briefing, source loading, waiting, hand-in and integration as delegation cost.
+"Implement the plan" assigns leadership. Delegation costs include briefing, source loading, waiting, hand-in and integration.
 
 Read each reference when its step applies, and reload lost guidance after compaction.
 
@@ -14,15 +14,15 @@ Read each reference when its step applies, and reload lost guidance after compac
 For scientific software, assign CODE and MATH production and review separately.
 
 - **User.** Approves the plan, scope and behavior changes, extra default-path costs, and each push, main-branch merge, release and archive.
-- **Principal.** Owns planning, integration, checks, records and delivery. By default it also takes the worker role with the same model, not merely vendor, unless the user assigns a separate session. Verify and record the overlap before production. Other production and substantive fixes, including integration fixes, go to their workers. It alone operates another vendor's desktop app.
+- **Principal.** Owns planning, dispatch, coordination, integration, checks, acceptance, records and delivery. Also takes the worker role with the exact same model unless the user assigns a separate session. Verify and record overlap before production. Other production and substantive fixes, integration included, go to their workers. Only the principal operates another vendor's desktop app.
 - **CODE worker.** Implements code, tests and associated documentation from qualified derivations.
 - **MATH worker.** Derives new results, states premises and cases, and designs and runs authorized studies of defaults.
-- **CODE and MATH reviewers.** Check engineering and public workflows, or derivations and their implementation. Default to one independent reviewer in a separate session per actual worker, including a principal with a worker role. User allocations override the count, with coverage assigned for every worker.
-- **Counselor.** Uses a model from a different vendor than the principal. Joins when a delegated choice remains material, a disagreement needs resolution, formal-review scope is substantially new or the circuit breaker applies.
+- **CODE and MATH reviewers.** Check engineering and public workflows, or derivations and their implementation. Default to one independent review session per actual worker, including a principal doing production. Honor user allocations and cover every worker.
+- **Counselor.** A model from another vendor joins for material delegated choices, disputes, substantially new formal-review scope or the circuit breaker.
 
 Count actual workers, not the allowed maximum. Distinguish concurrent activity from total sessions.
 
-One worker or reviewer is one session doing its own work, without subagents by default, even if a specialist skill suggests them. Before adding one, state the necessary expertise, independence or substantial parallel deliverable the assigned sessions cannot provide effectively, within user and host authority. Its owner checks the result. Use [delegation scope](references/delegation-scope.md) when the benefit is unclear.
+Each worker or reviewer works alone in one session by default, even if a specialist skill suggests subagents. Before adding one within user and host authority, state what expertise, independence or substantial parallel work the assigned sessions cannot supply effectively. Its owner checks the result. If unsure, read [delegation scope](references/delegation-scope.md).
 
 ## Step 0: settings and opening brief
 
@@ -44,17 +44,19 @@ Record the settings, review basis, runner or environment, worktree rules, memory
 ## Order of the work
 
 1. **Plan** ([plan-and-dispatch.md](references/plan-and-dispatch.md)). Triage first. Have the MATH worker derive foreseeable new claims for independent review. Identify the critical path and worthwhile parallel work.
-2. **Assign work** (same reference). Assign complete outcomes under the approved roles and stage gates, including routine caller, test, text and output updates. Parallel jobs own disjoint files or, in fix rounds, named disjoint regions. Develop code first, then documentation after code review converges, then by default notebooks at release.
-3. **Implement.** The CODE worker copies qualified derivations verbatim, derives none and updates every place stating a changed claim. Assign independent review to the batch.
-4. **Integrate** with checks graded by what the change can affect ([integration-and-review.md](references/integration-and-review.md), also for steps 5 to 7).
-5. **Before review**, reuse valid evidence and run the full suite where the integration and expensive-check rules require it.
-6. **Review.** Keep the assigned independent reviewers for related rounds and fix verification. One review can cover hand-in, acceptance and the formal round within its actual scope. The first and final formal rounds include end-to-end and previous-release checks.
+2. **Assign** complete outcomes under approved roles and stages (same reference), including caller, test, text and output updates. Parallel jobs own disjoint files or, in fix rounds, named disjoint regions. Write docs after code review converges. Schedule notebooks at release by default.
+3. **Implement.** CODE copies qualified derivations verbatim, derives none and updates every place stating a changed claim. Assign independent review to the batch.
+4. **Integrate** with [graded checks](references/integration-and-review.md) (also for steps 5 to 7).
+5. **Before review**, reuse valid evidence. Run full suites when integration or expensive-check rules require them.
+6. **Review.** Keep paired reviewers for related rounds and fix verification. One review can serve hand-in, acceptance and formal review within scope. First and final formal rounds include end-to-end and previous-release checks.
 7. **Triage and fix** below, returning affected work to its owner.
 8. **Release and wrap up** ([release-and-wrap-up.md](references/release-and-wrap-up.md)).
 
-Once the user approves the plan, carry out the work it authorizes. Ask the user for a decision only after finishing authorized work that makes it concrete and reviewable, so their answer is the last step.
+**Test changes.** Name behavior approved for removal in the plan and CODE briefs. Require CODE to report each lost check, what it protected, why it changed and what covers it now. Before integrating even its own work, the principal checks the cumulative diff for deletions, skips, weaker assertions and success turned into expected failure. Have the independent CODE reviewer replay each affected test's original workflow on the candidate, comparing results, cost and reopening as applicable. Require equivalent coverage, authorized retirement or independent evidence the old assertion was wrong.
 
-Checkpoints report progress. A message to the user names each job, round, finding, session and agent by the work it does, with its label in parentheses, since the user does not hold the ledger. When a dependency, review, changed premise, scope/authority or resource limit blocks work, report it and continue unaffected authorized work. Before a continuation, identify what existing authority could not finish.
+Execute the user-approved plan. Ask for decisions last, after authorized work makes each choice concrete and reviewable.
+
+Checkpoints report progress. In user messages, name each job, round, finding, session and agent by its work, with its label in parentheses. Report blocking dependencies, reviews, changed premises, scope, authority or resource limits and continue unaffected authorized work. Before a continuation, identify what existing authority could not finish.
 
 ## Producing and qualifying mathematics
 
@@ -108,7 +110,7 @@ Check each artifact before it leaves the principal.
   - it carries no documentation job before its area's code review converges and no notebook before its stage.
 - **Derivation request:** carries the review basis, covers the claim in every reachable case and supported public use within it, names missing or changed premises and asks for a complete derivation. A counterexample outside it narrows the claim's stated domain and opens no fix.
 - **Review request:** the reviewer is independent of the producer and has the original requirements, review basis, relevant source and evidence. Exclusions follow what users pose, not input magnitude. A review of fixes covers only accepted problems, their legal forms, changed consumers and new regressions. Substantially new formal-review scope has its counselor check.
-- **Integration:** checks match the change and required delivery scope, including notebook cells or other formats the project's gates cover. Every failed test line was read. A scoped check is not reported as a repository-wide pass.
+- **Integration:** checks cover the change and required formats, including applicable notebook cells. Every failed test line was read. Each flagged test change has an independent verdict and the principal's decision. Report scoped passes as such.
 - **Triage:** every item, closed or deferred too, has a link to a use or the reason it has none, an impact sentence and a disposition.
 - **Fix list:** every deferred item names its owner, scope and who decided it.
 - **Expensive checks:** ran on the final code, or the record says why not.

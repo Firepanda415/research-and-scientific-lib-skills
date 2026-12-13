@@ -6,7 +6,7 @@ Read when writing the plan, a job brief or a delegated derivation request, or ha
 
 The plan contains:
 
-- the scope and the public API;
+- the scope, public API and authority for each change to user behavior. Retiring an implementation leaves its public obligations intact.
 - the defaults and their basis. Where a default needs data, the MATH worker runs an authorized pilot study first and the plan records its result. When the user delegates a default to such a study, record the MATH worker's decision with its evidence and limits, subject to the user's override;
 - every decision the user must take;
 - the jobs, split by module so that parallel jobs own disjoint files, each with its worker session, paired independent reviewer and completion criteria. Count actual workers, within the user's maximum, and name any principal/worker overlap by the selected model;
@@ -40,7 +40,8 @@ The principal works within its assigned roles from the plan's scope, evidence an
 - the repository's operating, attribution and write restrictions, and the one-session-per-worker rule. The recipient performs its own assignment, with no subagents by default. Any necessary exception follows the role and delegation rules in `SKILL.md`;
 - the skills the worker invokes as its first action, such as `scientific-computing-correctness`, and that it runs the completion review before each behavior-changing commit, because naming a skill as guidance has not caused agents to load it;
 - the qualified derivations the CODE worker copies verbatim, including when documenting existing code. For a missing relation or unmatched premise, send its consuming path to the principal for MATH work and independent review. If mid-job messaging is unavailable, leave the question in the agreed request file and name it in the report. Continue work that does not depend on the answer;
-- the plan's test policy. The witness before and after a fix is its regression evidence, and a permanent test is added only where the policy admits it; a test needed only during development carries the temporary marker. Before deleting or trimming a test, the worker checks against the mutation results that it is not the only detector of a probe whose defect the test policy still protects. A probe of anything else retires with the test;
+- the plan's test policy. Use the witness before and after a fix as regression evidence. Keep tests only where the policy admits them and mark development-only tests as temporary. Before trimming or deleting a test, check mutation results for probes it alone detects. Preserve detection of protected defects and retire obsolete probes with the test.
+- approved behavior changes. For each dropped, skipped, weakened or reversed assertion, require CODE to report the old behavior, the basis for the edit and where surviving obligations are tested. Send unexplained failures to the principal with the original case. The new implementation alone cannot establish the expected result.
 - that the worker updates every place stating a changed claim. Reused qualified mathematical text needs a placement and context check. New reader-facing prose and its final assembly follow the writing route, without re-deriving unchanged mathematics;
 - the paired independent reviewer and the purposes it covers. The same verdict and correction verification serve delivery and acceptance. Assign cross-worker interfaces and integrated workflows to named reviewers on a common revision. Compatible scientific and prose checks may share one reviewer who is competent in both and independent of the original drafting. Carry existing edit authority into the brief when local documentation corrections are allowed. A worker does not launch a duplicate reviewer.
 
