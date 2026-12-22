@@ -1,6 +1,6 @@
 # Component licenses
 
-The following licenses apply to this plugin. When redistributing a component, include its copyright notice, attribution, and license.
+Muqing Zheng (Firepanda415) licenses original contributions under [MITNC-1.0](LICENSES/MITNC-1.0.txt) except where the table assigns different terms. Each exception applies only to the named files or passages. When redistributing a component, include its copyright notice, attribution and license.
 
 | Scope, relative to this plugin | License and copyright | Original source |
 |---|---|---|
@@ -15,9 +15,9 @@ The following licenses apply to this plugin. When redistributing a component, in
 | `skills/simplify-codebase/references/test-surface.md`, plus test-only seam and non-failing test notes in `skills/ponytail/` and `skills/deep-code-review/` | [MIT](LICENSES/OPENCLAW-MIT.txt), OpenClaw Foundation (2026), with adaptations by Firepanda415 | [OpenClaw test-audit skill](https://github.com/openclaw/openclaw/tree/main/.agents/skills/test-audit) |
 | `skills/ponytail*/` and `benchmarks/results/2026-06-18-agentic.md` | [MIT](PONYTAIL-LICENSE), Dietrich Gebert (2026), with modifications by Firepanda415 | [Ponytail](https://github.com/DietrichGebert/ponytail) |
 | OpenCode-derived abstraction, validation and testing guidance in `skills/ponytail/` and `skills/simplify-codebase/` | [MIT](LICENSES/OPENCODE-MIT.txt), opencode (2025), with adaptations by Firepanda415 | [OpenCode AGENTS.md](https://github.com/anomalyco/opencode/blob/097a93e511e2cd7d4fbfc12e0623b721b02f23b9/AGENTS.md) and its [unit-tests skill](https://github.com/anomalyco/opencode/blob/097a93e511e2cd7d4fbfc12e0623b721b02f23b9/.opencode/skills/unit-tests/SKILL.md) |
-| `hooks/writing-style-routing.js`, its registrations, `tests/writing-style-routing.test.js`, and `skills/research-writing-style/references/prose-review.md` | [MIT](LICENSES/MIT.txt), Firepanda415 (2026) | This collection. The original review procedure cites ideas from Williams and Bizup's *Style*, without distributing the book's text. |
+| `hooks/writing-style-routing.js`, its registrations, `tests/writing-style-routing.test.js`, and `skills/research-writing-style/references/prose-review.md` | [MITNC-1.0](LICENSES/MITNC-1.0.txt), Muqing Zheng (2026) | This collection. The original review procedure cites ideas from Williams and Bizup's *Style*, without distributing the book's text. |
 | `skills/maintain-project-memory/` and `skills/scientific-library-review/references/user-workflow-acceptance.md` | [MIT](LICENSES/MEATHILL-MIT.txt), Meathill (2020), with adaptations and original contributions by Firepanda415 (2026) under [MIT](LICENSES/MIT.txt) | [meathill-coding-skills](https://github.com/meathill/meathill/tree/64cb92770189195c574ced31db7012ce5712f46b/skills/meathill-coding-skills) |
-| Original contributions outside the above scopes, including `skills/rethink-design/` and this collection’s packaging | [MIT](LICENSES/MIT.txt), Firepanda415 (2026) | This collection |
+| Original contributions outside the above scopes, including `skills/rethink-design/` and this collection’s packaging | [MITNC-1.0](LICENSES/MITNC-1.0.txt), Muqing Zheng (2026) | This collection |
 
 Supervisor-Skills adaptations use CC BY-NC-SA 4.0, which requires noncommercial use and ShareAlike distribution of adaptations. The copyediting reference uses CC BY 4.0. The two durable-writing references use CC BY-SA 4.0, which allows commercial use with attribution and ShareAlike. The linked notices include the full Creative Commons license links.
 

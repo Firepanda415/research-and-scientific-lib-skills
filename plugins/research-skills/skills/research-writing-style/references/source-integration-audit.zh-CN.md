@@ -268,4 +268,4 @@
 
 Humanizer 使用 MIT，保留 [Siqi Chen 的完整许可通知](../../../LICENSES/HUMANIZER-MIT.txt)。Wikipedia 来源采用 CC BY-SA 4.0，其 [贡献者历史](https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=history) 可追溯作者。本表及 `durable-prose.md` 按 [CC BY-SA 4.0](../../../LICENSES/WRITING-CC-BY-SA.txt) 分发。规则按本集合用途重组，添加中文例子、科学保真要求及适用边界，不搬运上游引用的百科案例。其他组件继续使用各自许可证。
 
-Williams 与 Bizup 的原书、引文、图示、练习和答案不随包分发，本项目许可证不覆盖原书。`prose-review.md` 是本项目按读者诊断思想和本项目要求独立编写的执行流程，使用本项目 MIT 许可并给出书目信息及页码。移入 `durable-prose.md` 的原创句子指引随该文件按上述 CC BY-SA 4.0 分发，两个文件的许可边界不变。本表关于该书的说明也是原创评述，不是教材替代品。
+Williams 与 Bizup 的原书、引文、图示、练习和答案不随包分发，本项目许可证不覆盖原书。`prose-review.md` 是本项目按读者诊断思想和本项目要求独立编写的执行流程，采用 [MITNC-1.0](../../../LICENSES/MITNC-1.0.txt)，并给出书目信息及页码。移入 `durable-prose.md` 的原创句子指引随该文件按上述 CC BY-SA 4.0 分发。本表关于该书的说明也是原创评述，不是教材替代品。

@@ -1,7 +1,7 @@
 ---
 name: rethink-design
 description: Reconsider a research direction or system design when the user wants a more ambitious outcome or suspects the current approach limits progress. Use for rethink the direction, too incremental, or 格局大一点. A routine implementation request does not require reconsidering the goal.
-license: MIT
+license: LicenseRef-MITNC-1.0
 ---
 
 # Rethink Design

@@ -230,7 +230,7 @@ def main():
         assert not re.search(r"/Users/[^/]+/|/home/[^/]+/", doc.read_text()), f"machine-specific path: {doc}"
         for link, target in relative_links(doc):
             assert (doc.parent / target).exists(), f"broken link in {doc}: {link}"
-    for notice in ("LICENSE.md", "NOTICE.md", "LICENSES/MIT.txt", "PONYTAIL-LICENSE"):
+    for notice in ("LICENSE.md", "NOTICE.md", "LICENSES/MIT.txt", "LICENSES/MITNC-1.0.txt", "PONYTAIL-LICENSE"):
         assert (package / notice).is_file(), f"missing installed notice: {notice}"
     hooks = json.loads((package / "hooks/hooks.json").read_text())["hooks"]
     assert hooks == WRITING_HOOKS, f"hooks.json must register only the writing route: {hooks}"
